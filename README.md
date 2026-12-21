@@ -25,7 +25,9 @@ To put it online for free, turn on **GitHub Pages** for this repo (Settings → 
 - **Four jets:** Falcon (all-rounder), Viper (fastest), Warthog (tank-buster with armor) and Phantom (stealth missile jet).
 - **Five levels:** Green Valley, Snowy Peaks, Desert Canyon, Storm Ocean and Thunder Skies.
 - **Bosses:** Mega Tank, Thunder Bomber, Sand Fortress, Sky Fortress, and the TITAN Sky Carrier with its giant laser. Bosses get angry at half health and furious at a quarter.
-- **Mega Bomb:** wipes out everything on the ground inside the red circle.
+- **Mega Bomb:** wipes out every ground target inside the red circle and blasts nearby aircraft.
+- **Saves your run:** progress is saved in the browser at the start and end of each level and after every shop purchase, so **Continue** works even after closing the page.
+- **Phone and tablet friendly:** the game resizes to fit portrait and landscape screens, and auto-pauses if you rotate the device mid-run.
 - **Hangar shop:** spend cash from kills on gun power, fire rate, missile pods, armor, extra Fire Jets, Mega Bombs and extra lives.
 - **Easy mode** (5 lives, slower enemies) and **Ace mode** (3 lives).
 

@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1118">
 <title>Fire Jets</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1118'/%3E%3Cpath d='M32 6l4 12 2 14 20 12v5l-20-4-1 9 8 5v4l-13-3-13 3v-4l8-5-1-9-20 4v-5l20-12 2-14z' fill='%23c6ced6'/%3E%3Cpath d='M28 54h8l-4 8z' fill='%23ff7a1a'/%3E%3C/svg%3E">
 <meta name="claude:search" content="Fire Jets is a top-down jet combat game played in the browser, with realistic shaded aircraft, tanks, textured terrain, fire and smoke. You fly a fighter jet over a green valley, snowy mountains, a desert canyon, a stormy ocean and above the clouds, shooting down enemy jets and helicopters, destroying tanks, anti-aircraft guns and warships, launching homing Fire Jet missiles and dropping a Mega Bomb that wipes out everything on the ground. You pick one of four jets (Falcon, Viper, Warthog or Phantom), cash earned from kills buys upgrades in a hangar shop between levels, and each of five levels ends with a tough boss, finishing with a giant sky carrier that fires a huge laser. It plays like classic vertical-scrolling shoot-em-ups such as 1942 or Raiden.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,7 +23,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 <body>
 
 <style>
-.top{max-width:1100px;margin:0 auto;padding:18px 16px 6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+.top{max-width:1100px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left));display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
 .top h1{font-size:clamp(34px,6vw,52px);color:var(--fire);text-shadow:0 3px 0 #6a2600,0 0 26px rgba(255,122,26,.35)}
 .top p{margin:0;color:var(--soft)}
 </style>
@@ -31,46 +33,51 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 </header>
 
 <style>
-.wrap{max-width:1100px;margin:0 auto;padding:8px 16px 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.wrap{--chrome:176px;max-width:1100px;margin:0 auto;padding:8px max(16px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 @media(min-width:900px){.wrap{grid-template-columns:minmax(0,1fr) 320px;align-items:start}}
 .stage{display:grid;gap:10px;justify-items:center}
-.screen{position:relative;width:min(100%,max(300px,calc((100svh - 150px)*.6667)));aspect-ratio:2/3;border-radius:18px;overflow:hidden;box-shadow:0 0 0 5px #2b3a48,0 0 0 8px #0a0f15,0 18px 50px rgba(0,0,0,.6);background:#4b7232}
+.screen{position:relative;container-type:inline-size;width:min(100%,calc((100vh - var(--chrome))*.6667));width:min(100%,calc((100svh - var(--chrome))*.6667));aspect-ratio:2/3;border-radius:18px;overflow:hidden;box-shadow:0 0 0 5px #2b3a48,0 0 0 8px #0a0f15,0 18px 50px rgba(0,0,0,.6);background:#4b7232}
 .screen canvas{display:block;width:100%;height:100%;touch-action:none}
-.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px 16px;text-align:center;background:rgba(6,10,16,.78);overflow:auto}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:clamp(6px,2.5cqw,12px);padding:clamp(10px,4.5cqw,22px) clamp(8px,3.3cqw,16px);overscroll-behavior:contain;-webkit-overflow-scrolling:touch;text-align:center;background:rgba(6,10,16,.78);overflow:auto;overflow-x:hidden}
 .ov[hidden]{display:none}
-.ov.shop{justify-content:flex-start}
-.ov h2{font-size:clamp(30px,8vw,46px);color:var(--gold);text-shadow:0 3px 0 #6a4300}
-.ov p{margin:0;max-width:32ch;color:#dfe7ef}
-.ov .small{font-size:14px;color:var(--soft)}
-.ov .cash{color:var(--cash);font-size:20px}
+.ov>:first-child{margin-top:auto}.ov>:last-child{margin-bottom:auto}.ov.shop>:first-child{margin-top:0}
+.ov .act{position:sticky;bottom:0;width:calc(100% + 2*clamp(8px,3.3cqw,16px));display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 8px max(12px,env(safe-area-inset-bottom));background:linear-gradient(rgba(6,10,16,0),rgba(6,10,16,.95) 35%)}
+.ov.shop{padding-bottom:0;scroll-padding-bottom:84px}
+.ov h2{font-size:clamp(24px,9.5cqw,46px);color:var(--gold);text-shadow:0 3px 0 #6a4300}
+.ov p{margin:0;max-width:32ch;color:#dfe7ef;font-size:clamp(13px,3.4cqw,16px)}
+.ov .small{font-size:clamp(12px,3cqw,14px);color:var(--soft)}
+.ov .cash{color:var(--cash);font-size:clamp(16px,4.2cqw,20px)}
 .ov .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.ov button{min-height:50px;padding:10px 18px;border:0;border-radius:12px;background:var(--fire);color:#fff;font-size:17px;box-shadow:0 5px 0 #8a3300}
+.ov button{min-height:46px;padding:8px clamp(12px,3.8cqw,18px);border:0;border-radius:12px;background:var(--fire);color:#fff;font-size:clamp(14px,3.6cqw,17px);box-shadow:0 5px 0 #8a3300}
 .ov button:active{transform:translateY(3px);box-shadow:0 2px 0 #8a3300}
 .ov button.alt{background:var(--sky);box-shadow:0 5px 0 #1d4a75}
 .items{display:grid;gap:8px;width:100%;max-width:420px}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px 10px;text-align:left}
-.item b{font-size:16px}
-.item small{display:block;color:var(--soft);font-size:13px;line-height:1.3}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:6px 8px;text-align:left}
+.item b{font-size:clamp(14px,3.4cqw,16px)}
+.item small{display:block;color:var(--soft);font-size:clamp(11px,2.8cqw,13px);line-height:1.3}
 .pips{color:var(--gold);font-size:13px;letter-spacing:1px}
 .ov .item button{min-height:44px;font-size:15px;padding:6px 12px;background:#2e9d4f;box-shadow:0 4px 0 #1b6331}
 .ov .item button:disabled{background:#4a525a;box-shadow:none;opacity:.75;cursor:default;transform:none}
-.jets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:440px}
-.ov button.jet{display:grid;gap:4px;justify-items:center;padding:10px 8px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.15);box-shadow:none;font-size:14px;color:#fff;min-height:0}
+.jets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,2cqw,10px);width:100%;max-width:440px}
+.ov button.jet{display:grid;gap:3px;justify-items:center;align-content:start;padding:clamp(5px,1.8cqw,10px) clamp(5px,1.6cqw,8px);background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.15);box-shadow:none;font-size:14px;color:#fff;min-height:0}
 .ov button.jet:hover,.ov button.jet:focus-visible{border-color:var(--gold);background:rgba(255,210,63,.12)}
-.jet img{width:64px;height:64px;object-fit:contain}
-.jet b{font:20px "Black Ops One",sans-serif;color:var(--gold)}
-.jet small{color:var(--soft);font-size:12px;line-height:1.3}
-.st{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 6px;width:100%;align-items:center;font-size:11px}
+.jet img{width:clamp(34px,13cqw,64px);height:clamp(34px,13cqw,64px);object-fit:contain}
+.jet b{font:clamp(15px,4.2cqw,20px) "Black Ops One",sans-serif;color:var(--gold)}
+.jet small{color:var(--soft);font-size:clamp(10px,2.5cqw,12px);line-height:1.25}
+.st{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 5px;width:100%;align-items:center;font-size:clamp(9px,2.3cqw,11px)}
+@container (max-width:330px){.jet small{display:none}}
 .st i{font-style:normal;color:#cfd8e2;text-align:left}
 .st em{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--fire) var(--v),rgba(255,255,255,.15) var(--v))}
-.cb{position:absolute;right:12px;border-radius:50%;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;font:14px/1.05 "Black Ops One",sans-serif}
-.cb b{display:block;font:18px "Russo One",sans-serif;margin-top:2px}
+.cb{--fjs:clamp(52px,16cqw,80px);--mbs:clamp(48px,14.5cqw,72px);--pad:clamp(8px,2.5cqw,12px);position:absolute;right:var(--pad);border-radius:50%;padding:0;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;font:clamp(10px,2.9cqw,14px)/1.05 "Black Ops One",sans-serif}
+.cb b{display:block;font:clamp(13px,3.7cqw,18px) "Russo One",sans-serif;margin-top:1px}
 .cb:active{transform:translateY(3px)}
 .cb[hidden]{display:none}
-.fj{bottom:12px;width:84px;height:84px;border:3px solid rgba(255,255,255,.25);background:radial-gradient(circle at 35% 30%,#ffb15c,#e04e00 70%);box-shadow:0 6px 0 #7a2a00,0 0 18px rgba(255,90,0,.45)}
-.mb{bottom:110px;width:76px;height:76px;border:3px solid rgba(0,0,0,.35);background:repeating-linear-gradient(45deg,#f2c230 0 8px,#2a2a2a 8px 16px);box-shadow:0 6px 0 #5a4200,0 0 18px rgba(255,210,63,.35)}
-.mb span{display:block;background:rgba(20,20,20,.85);border-radius:8px;padding:3px 2px}
+.fj{bottom:var(--pad);width:var(--fjs);height:var(--fjs);border:clamp(2px,.6cqw,3px) solid rgba(255,255,255,.25);background:radial-gradient(circle at 35% 30%,#ffb15c,#e04e00 70%);box-shadow:0 6px 0 #7a2a00,0 0 18px rgba(255,90,0,.45)}
+.mb{bottom:calc(var(--pad)*2 + var(--fjs));width:var(--mbs);height:var(--mbs);border:clamp(2px,.6cqw,3px) solid rgba(0,0,0,.35);background:repeating-linear-gradient(45deg,#f2c230 0 8px,#2a2a2a 8px 16px);box-shadow:0 6px 0 #5a4200,0 0 18px rgba(255,210,63,.35)}
+.mb span{display:block;background:rgba(20,20,20,.85);border-radius:8px;padding:2px 2px;margin:0 12%}
 .bar{display:flex;gap:10px}
+@media (max-width:600px){.top{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:0}.top h1{font-size:26px}.top p{display:none}.wrap{--chrome:120px;padding-top:6px;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}.stage{gap:8px}}
+@media (max-height:500px) and (orientation:landscape){.top{display:none}.wrap{--chrome:26px;padding-top:max(8px,env(safe-area-inset-top))}.screen{width:calc((100vh - var(--chrome))*.6667);width:calc((100svh - var(--chrome))*.6667)}.stage{grid-auto-flow:column;justify-content:center;align-items:center;gap:12px}.bar{flex-direction:column}}
 .bar button{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
 </style>
 <main class="wrap">
@@ -105,7 +112,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
         <li><b>Move:</b> arrow keys or WASD, move the mouse, or drag a finger.</li>
         <li><b>Guns:</b> shoot all by themselves.</li>
         <li><b>Fire Jets:</b> Space, a mouse click, or the orange button. Homing missiles chase the nearest enemy.</li>
-        <li><b>Mega Bomb:</b> B key, right-click, or the striped button. It drops ahead of your jet and wipes out everything on the ground inside the red circle.</li>
+        <li><b>Mega Bomb:</b> B key, right-click, or the striped button. It drops ahead of your jet, wipes out every ground target inside the red circle, and blasts nearby aircraft.</li>
         <li><b>Pick-ups:</b> <span class="pu" style="background:#2e9d4f">$</span> cash, <span class="pu" style="background:#2f80ed">P</span> bigger guns, <span class="pu" style="background:#ff7a1a">M</span> Fire Jets, <span class="pu" style="background:#b8860b">B</span> Mega Bomb, <span class="pu" style="background:#e84393">&#9829;</span> extra life.</li>
         <li><b>Cash:</b> every kill earns money. Spend it in the hangar shop between levels.</li>
       </ul>
@@ -278,7 +285,7 @@ const LEVELS=[
  {name:'Green Valley',sub:'Lowlands',tip:'tanks roll along the river.',base:'#4b7232',noise:18,tex:[['96,132,62',70,20,70,.45],['58,88,38',70,15,60,.45],['128,142,74',25,30,90,.3],['36,56,26',260,2,5,.6]],band:{type:'river',cx:.62,amp:80,w:44},deco:[['tree',.16],['field',1.6]],spawn:{fighter:1.5,tank:2.4},boss:'megatank',len:45},
  {name:'Snowy Peaks',sub:'High ground',tip:'anti-aircraft guns sit on the mountain tops.',base:'#dbe3ec',noise:10,tex:[['185,198,214',50,30,90,.55],['248,250,253',40,20,70,.7],['120,128,138',80,2,8,.5],['158,168,180',30,10,30,.35]],band:null,deco:[['peak',1.7],['pine',.3]],spawn:{fighter:1.3,aa:3,diver:4.5,heli:7},boss:'bomber',len:50},
  {name:'Desert Canyon',sub:'Low ground',tip:'tank convoys hide down in the canyon.',base:'#c79e62',noise:16,tex:[['184,140,86',60,25,80,.45],['222,188,128',50,20,70,.45],['150,110,66',160,1.5,4,.5]],ripples:true,band:{type:'canyon',cx:.42,amp:90,w:120},deco:[['rock',.6],['scrub',.35],['mesa',2.8]],spawn:{fighter:1.3,tank:1.7,heli:4,diver:5},boss:'fortress',len:50},
- {name:'Storm Ocean',sub:'Open sea',tip:'warships, helicopters and the final boss.',base:'#1b4a6e',noise:10,tex:[['30,88,132',60,30,90,.45],['16,54,86',60,30,90,.45],['210,235,255',220,.8,2,.25]],band:null,deco:[['wave',.1],['island',6]],spawn:{fighter:1.1,boat:2.2,heli:3.5,diver:3.8},boss:'skyfortress',len:55},
+ {name:'Storm Ocean',sub:'Open sea',tip:'warships, helicopters and the Sky Fortress.',base:'#1b4a6e',noise:10,tex:[['30,88,132',60,30,90,.45],['16,54,86',60,30,90,.45],['210,235,255',220,.8,2,.25]],band:null,deco:[['wave',.1],['island',6]],spawn:{fighter:1.1,boat:2.2,heli:3.5,diver:3.8},boss:'skyfortress',len:55},
  {name:'Thunder Skies',sub:'Above the clouds: final battle',tip:'the giant TITAN Sky Carrier waits above the clouds.',sky:true,base:'#93a8c2',noise:8,tex:[['255,255,255',90,30,90,.55],['205,216,232',60,30,80,.45],['110,130,165',40,20,60,.3]],band:null,deco:[['cloudd',.9]],spawn:{fighter:1.0,diver:2.4},boss:'titan',len:50}
 ];
 const JETS=[
@@ -301,7 +308,7 @@ const SHOP=[
  {id:'pods',name:'Missile pods',desc:'Each Fire Jet press launches more missiles.',max:2,cost:l=>[3000,6500][l]},
  {id:'armor',name:'Armor plating',desc:'Shrug off extra hits before losing a life.',max:3,cost:l=>[2500,5000,9000][l]},
  {id:'fj',name:'Fire Jets x4',desc:'Four more missile launches.',buy:1,cost:()=>800,can:()=>S.missiles<24,have:()=>'have '+S.missiles,apply:()=>{S.missiles+=4;}},
- {id:'mb',name:'Mega Bomb',desc:'Wipes out everything on the ground.',buy:1,cost:()=>2500,can:()=>S.bombs<5,have:()=>'have '+S.bombs,apply:()=>{S.bombs++;}},
+ {id:'mb',name:'Mega Bomb',desc:'Wipes out ground targets and blasts nearby aircraft.',buy:1,cost:()=>2500,can:()=>S.bombs<5,have:()=>'have '+S.bombs,apply:()=>{S.bombs++;}},
  {id:'life',name:'Extra life',desc:'One more jet in reserve.',buy:1,cost:()=>3000,can:()=>S.lives<9,have:()=>'have '+S.lives,apply:()=>{S.lives++;}}
 ];
 const S={jet:'falcon',mode:'title',lvl:0,t:0,lt:0,score:0,lvlScore:0,best:0,cash:0,lives:5,missiles:6,bombs:1,power:1,shield:0,easy:true,boss:null,bossDone:false,bossWarn:0,banner:null,shake:0,flash:0,scroll:0,fireCd:0,inv:0,paused:false,muted:false,dieT:0,clrT:0,shopCtx:null};
@@ -549,33 +556,39 @@ function update(dt){S.t+=dt;scenery(dt);updFX(dt);if(!active())return;
  if(S.inv>0)S.inv-=dt;
  if(S.mode==='dying'){S.dieT-=dt;if(S.dieT<=0)gameOver();}
  if(S.mode==='clearing'){S.clrT-=dt;if(S.clrT<=0)levelDone();}}
+const SAVE_KEY='firejets-save';
+function snap(){const clear=S.mode==='clear',inGame=!['title','win','hangar'].includes(S.mode);
+ return{v:1,lvl:clear?S.lvl+1:S.lvl,score:clear?S.score:S.lvlScore,cash:S.cash,lives:S.mode==='over'||S.mode==='dying'?Math.max(S.lives,S.easy?5:3):Math.max(1,S.lives),missiles:S.missiles,bombs:S.bombs,U:{...U},jet:S.jet,easy:S.easy,inGame};}
+function saveRun(){const d=snap();if(!d.inGame)return;try{localStorage.setItem(SAVE_KEY,JSON.stringify(d))}catch(e){}}
+function clearRun(){saved=null;try{localStorage.removeItem(SAVE_KEY)}catch(e){}}
+function loadRun(){try{const d=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(d&&d.inGame&&d.lvl>=0&&d.lvl<LEVELS.length)return d;}catch(e){}return null;}
 function saveBest(){if(S.score>S.best){S.best=S.score;try{localStorage.setItem('firejets-best',S.best)}catch(e){}}}
 function show(html){ov.classList.remove('shop');ov.innerHTML=html;ov.hidden=false;fj.hidden=true;mb.hidden=true;ov.scrollTop=0;}
 function hide(){ov.hidden=true;fj.hidden=false;mb.hidden=false;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();}
 function shopHTML(){const{head,btn}=S.shopCtx;
  return `${head}<p class="cash">Cash: $${S.cash.toLocaleString()}</p><div class="items">${SHOP.map(it=>{const lv=it.buy?0:U[it.id],maxed=!it.buy&&lv>=it.max,cost=maxed?0:it.cost(lv),ok=!maxed&&S.cash>=cost&&(!it.can||it.can());
   const pips=it.buy?`<span class="pips">${it.have()}</span>`:`<span class="pips">${'&#9679;'.repeat(lv)}${'&#9675;'.repeat(it.max-lv)}</span>`;
-  return `<div class="item"><div><b>${it.name}</b> ${pips}<small>${it.desc}</small></div><button data-buy="${it.id}"${ok?'':' disabled'}>${maxed?'Maxed':'$'+cost.toLocaleString()}</button></div>`;}).join('')}</div>${btn}`;}
+  return `<div class="item"><div><b>${it.name}</b> ${pips}<small>${it.desc}</small></div><button data-buy="${it.id}"${ok?'':' disabled'}>${maxed?'Maxed':'$'+cost.toLocaleString()}</button></div>`;}).join('')}</div><div class="act">${btn}</div>`;}
 function openShop(head,btn){S.shopCtx={head,btn};show(shopHTML());ov.classList.add('shop');}
 function buy(id){const it=SHOP.find(i=>i.id===id);if(!it)return;const lv=it.buy?0:U[id];if(!it.buy&&lv>=it.max)return;const cost=it.cost(lv);if(S.cash<cost||(it.can&&!it.can()))return;
- S.cash-=cost;if(it.buy)it.apply();else U[id]++;tone(880,.08,'square',.05,1760);const st=ov.scrollTop;ov.innerHTML=shopHTML();ov.scrollTop=st;}
+ S.cash-=cost;if(it.buy)it.apply();else U[id]++;saveRun();tone(880,.08,'square',.05,1760);const st=ov.scrollTop;ov.innerHTML=shopHTML();ov.scrollTop=st;}
 const IMG={};function jetImg(id){if(!(id in IMG)){try{IMG[id]=SP.jets[id].c.toDataURL()}catch(e){IMG[id]='';}}return IMG[id];}
 function hangar(){S.mode='hangar';
- show(`<h2>Choose your jet</h2><div class="jets">${JETS.map(j=>`<button class="jet" data-jet="${j.id}"><img src="${jetImg(j.id)}" alt=""><b>${j.name}</b><small>${j.desc}</small><span class="st">${['Speed','Guns','Armor','Missiles'].map((l,i)=>`<i>${l}</i><em style="--v:${j.stats[i]*20}%"></em>`).join('')}</span></button>`).join('')}</div><button class="alt" data-a="again">Back</button>`);ov.classList.add('shop');}
+ show(`<h2>Choose your jet</h2><div class="jets">${JETS.map(j=>`<button class="jet" data-jet="${j.id}"><img src="${jetImg(j.id)}" alt=""><b>${j.name}</b><small>${j.desc}</small><span class="st">${['Speed','Guns','Armor','Missiles'].map((l,i)=>`<i>${l}</i><em style="--v:${j.stats[i]*20}%"></em>`).join('')}</span></button>`).join('')}</div><div class="act"><button class="alt" data-a="again">Back</button></div>`);ov.classList.add('shop');}
 function title(){S.mode='title';S.paused=false;
  const c=saved?`<button class="alt" data-a="cont">Continue at level ${saved.lvl+1}</button>`:'';
  show(`<h2>Fire Jets</h2><p>Shoot down the enemy planes, wreck the tanks, beat the bosses and spend your cash on upgrades.</p><div class="row"><button data-a="easy">Easy &middot; 5 lives</button><button data-a="ace">Ace &middot; 3 lives</button></div>${c}<p class="small">Best score: ${S.best.toLocaleString()}</p>`);}
 function gameOver(){saveBest();S.mode='over';
  show(`<h2>Shot down!</h2><p>Score: <b>${S.score.toLocaleString()}</b></p><p class="cash">Cash: $${S.cash.toLocaleString()}</p><div class="row"><button data-a="shop">Upgrade shop</button><button data-a="retry">Try level ${S.lvl+1} again</button></div><button class="alt" data-a="again">Start over</button>`);}
 function levelDone(){const bonus=S.lives*1000,cb=S.lives*300;S.score+=bonus;S.cash+=cb;saveBest();
- if(S.lvl>=LEVELS.length-1){S.mode='win';show(`<h2>You saved the skies!</h2><p>All five bosses are destroyed, even the giant TITAN.</p><p>Final score: <b>${S.score.toLocaleString()}</b></p><p class="small">Best score: ${S.best.toLocaleString()}</p><button data-a="again">Play again</button>`);return;}
- const N=LEVELS[S.lvl+1];S.mode='clear';
+ if(S.lvl>=LEVELS.length-1){S.mode='win';clearRun();show(`<h2>You saved the skies!</h2><p>All five bosses are destroyed, even the giant TITAN.</p><p>Final score: <b>${S.score.toLocaleString()}</b></p><p class="small">Best score: ${S.best.toLocaleString()}</p><button data-a="again">Play again</button>`);return;}
+ const N=LEVELS[S.lvl+1];S.mode='clear';saveRun();
  openShop(`<h2>Level ${S.lvl+1} cleared!</h2><p class="small">Lives bonus: +${bonus.toLocaleString()} points and +$${cb.toLocaleString()}. Spend your cash on upgrades. Next up: ${N.name}, where ${N.tip}</p>`,`<button data-a="next">Fly to level ${S.lvl+2}</button>`);}
 function loadLevel(i){S.lvl=i;S.lt=0;S.boss=null;S.bossDone=false;S.bossWarn=0;S.lvlScore=S.score;E=[];PB=[];EB=[];MS=[];BOMBS=[];PU=[];TX=[];FX=[];spawnT={};
  P.x=W/2;P.y=H-110;P.bank=0;S.inv=2.5;S.shield=armorMax();S.mode='play';S.paused=false;ptr=null;$('pause').textContent='Pause';
- const L=LEVELS[i];S.banner={t:2.8,title:`Level ${i+1}: ${L.name}`,sub:L.sub};seed();hide();}
-function newGame(l,d){if(d&&d.jet)S.jet=d.jet;const j=JET();S.lives=S.easy?5:3;S.missiles=j.missiles;S.bombs=j.bombs;S.power=1;S.score=d?d.score||0:0;S.cash=d?d.cash||0:0;
- for(const k in U)U[k]=d&&d.U?d.U[k]||0:0;if(d&&d.bombs)S.bombs=d.bombs;saved=null;loadLevel(l);}
+ const L=LEVELS[i];S.banner={t:2.8,title:`Level ${i+1}: ${L.name}`,sub:L.sub};seed();hide();saveRun();}
+function newGame(l,d){if(!d)clearRun();if(d&&d.jet)S.jet=d.jet;const j=JET();S.lives=d&&d.lives?d.lives:S.easy?5:3;S.missiles=d&&d.missiles!=null?d.missiles:j.missiles;S.bombs=j.bombs;S.power=1;S.score=d?d.score||0:0;S.cash=d?d.cash||0:0;
+ for(const k in U)U[k]=d&&d.U?d.U[k]||0:0;if(d&&d.bombs!=null)S.bombs=d.bombs;saved=null;loadLevel(l);}
 function togglePause(){if(!active())return;S.paused=!S.paused;$('pause').textContent=S.paused?'Resume':'Pause';}
 
 /* ================= drawing ================= */
@@ -686,12 +699,12 @@ function draw(){ctx.setTransform(dpr,0,0,dpr,0,0);const sh=S.shake*8;if(sh)ctx.t
  ctx.setTransform(dpr,0,0,dpr,0,0);
  ctx.drawImage(SP.vig,0,0,W,H);
  if(S.flash>0){ctx.globalAlpha=Math.min(1,S.flash)*.9;ctx.fillStyle='#fff8e6';ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;}
- for(const t of TX){ctx.globalAlpha=Math.min(1,t.life*2);txt(t.s,t.x,t.y,t.size,t.col);}ctx.globalAlpha=1;
+ if(!S.paused){for(const t of TX){ctx.globalAlpha=Math.min(1,t.life*2);txt(t.s,t.x,t.y,t.size,t.col);}ctx.globalAlpha=1;}
  if(active()||S.mode==='clear')hud();
- if(S.banner){const a=clamp(Math.min(S.banner.t*2,(2.8-S.banner.t)*3),0,1);ctx.globalAlpha=a;ctx.fillStyle='rgba(8,12,18,.6)';ctx.fillRect(0,H*.36,W,110);txt(S.banner.title,W/2,H*.36+42,28,'#ffd23f');txt(S.banner.sub,W/2,H*.36+80,17,'#fff','center','Russo One');ctx.globalAlpha=1;}
- if(S.bossWarn>0&&(S.t*4|0)%2===0){txt('WARNING!',W/2,H*.4,46,'#ff4757');txt(`The ${BOSS[LEVELS[S.lvl].boss].name} is coming!`,W/2,H*.4+48,20,'#fff','center','Russo One');}
- if(S.mode==='clearing')txt('BOSS DESTROYED!',W/2,H*.4,40,'#ffd23f');
- if(S.paused){ctx.fillStyle='rgba(8,12,18,.55)';ctx.fillRect(0,0,W,H);txt('PAUSED',W/2,H/2,48,'#fff');}
+ if(S.banner&&!S.paused){const a=clamp(Math.min(S.banner.t*2,(2.8-S.banner.t)*3),0,1);ctx.globalAlpha=a;ctx.fillStyle='rgba(8,12,18,.6)';ctx.fillRect(0,H*.36,W,110);txt(S.banner.title,W/2,H*.36+42,28,'#ffd23f');txt(S.banner.sub,W/2,H*.36+80,17,'#fff','center','Russo One');ctx.globalAlpha=1;}
+ if(!S.paused&&S.bossWarn>0&&(S.t*4|0)%2===0){txt('WARNING!',W/2,H*.4,46,'#ff4757');txt(`The ${BOSS[LEVELS[S.lvl].boss].name} is coming!`,W/2,H*.4+48,20,'#fff','center','Russo One');}
+ if(S.mode==='clearing'&&!S.paused)txt('BOSS DESTROYED!',W/2,H*.4,40,'#ffd23f');
+ if(S.paused){ctx.fillStyle='rgba(8,12,18,.72)';ctx.fillRect(0,0,W,H);txt('PAUSED',W/2,H/2,48,'#fff');}
  const n=String(S.missiles);if(fjn.textContent!==n)fjn.textContent=n;const m=String(S.bombs);if(mbn.textContent!==m)mbn.textContent=m;}
 function frame(now){const dt=Math.min(.033,(now-last)/1000||0);last=now;if(!S.paused)update(dt);draw();requestAnimationFrame(frame);}
 
@@ -712,6 +725,7 @@ cv.addEventListener('pointerdown',e=>{if(!active())return;const m=e.pointerType=
  if(m&&e.button===0)fireMissile();if(!m&&cv.setPointerCapture)cv.setPointerCapture(e.pointerId);});
 cv.addEventListener('pointermove',e=>{const m=e.pointerType==='mouse';if(!m&&!(ptr&&ptr.down))return;const p=gp(e);ptr={x:p.x,y:p.y-(m?0:70),down:ptr?ptr.down:false};});
 cv.addEventListener('pointerup',()=>{if(ptr)ptr.down=false;});
+cv.addEventListener('pointercancel',e=>{if(ptr)ptr.down=false;try{if(cv.hasPointerCapture&&cv.hasPointerCapture(e.pointerId))cv.releasePointerCapture(e.pointerId);}catch(err){}});
 cv.addEventListener('contextmenu',e=>{e.preventDefault();au();dropBomb();});
 fj.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();au();fireMissile();});
 mb.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();au();dropBomb();});
@@ -727,12 +741,17 @@ ov.addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)ret
  else if(a==='again'){S.lvl=0;seed();title();}});
 $('pause').addEventListener('click',togglePause);
 $('snd').addEventListener('click',()=>{S.muted=!S.muted;$('snd').textContent=S.muted?'Sound: off':'Sound: on';au();});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&active()&&!S.paused)togglePause();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){saveRun();if(active()&&!S.paused)togglePause();}});
+addEventListener('pagehide',saveRun);
+let wasLand=innerWidth>innerHeight;
+function cramped(){const r=cv.getBoundingClientRect();return r.width<240||r.bottom>innerHeight+2;}
+function onViewport(){const land=innerWidth>innerHeight;if(active()&&!S.paused&&(land!==wasLand||cramped()))togglePause();wasLand=land;}
+addEventListener('resize',onViewport);addEventListener('orientationchange',onViewport);
 
 /* ================= start (keeps progress if the page reloads with a new version) ================= */
 const hot=window.claude&&window.claude.hot;
-if(hot&&hot.snapshot)hot.snapshot(()=>({lvl:S.lvl,score:S.lvlScore,cash:S.cash,bombs:S.bombs,U:{...U},jet:S.jet,easy:S.easy,inGame:S.mode!=='title'&&S.mode!=='win'}));
-const boot=d=>{if(d&&d.inGame&&d.lvl>0)saved=d;seed();title();last=performance.now();requestAnimationFrame(frame);};
+if(hot&&hot.snapshot)hot.snapshot(snap);
+const boot=d=>{saved=d&&d.inGame&&d.lvl>0?d:loadRun();seed();title();last=performance.now();requestAnimationFrame(frame);};
 if(hot&&hot.ready)hot.ready(boot);else boot((hot&&hot.data)||{});
 }
 </script>
