@@ -29,7 +29,7 @@ To put it online for free, turn on **GitHub Pages** for this repo (Settings → 
 - **Saves your run:** progress is saved in the browser (localStorage, one save per pilot) at the start and end of each level, after every shop purchase and when the page is closed, so **Continue** works even after a reload.
 - **Phone and tablet friendly:** the game resizes to fit portrait and landscape screens, and auto-pauses if you rotate the device mid-run.
 - **Hangar shop:** spend cash from kills on gun power, fire rate, missile pods, armor, extra Fire Jets, Mega Bombs and extra lives.
-- **Three difficulties:** **Cadet** (made for young pilots: 7 lives, slow enemy bullets, big easy pick-ups), **Easy** (5 lives) and **Ace** (3 lives). Optional **auto missiles** fire free homing missiles by themselves.
+- **Three difficulties:** **Cadet** (made for young pilots: 8 lives, ~30% slower enemy bullets, 3.5 s of safety after a hit, weaker bosses, more pick-ups), **Easy** (5 lives) and **Ace** (3 lives). Optional **auto missiles** fire free homing missiles by themselves.
 - **Three pilot profiles:** each kid keeps their own saved game, unlocked levels and best score on the device. Unlocked levels can be replayed with a head-start cash bonus.
 - **2.5D touches:** parallax cloud layers, shadows that shift with altitude, banking tilt, and a slow-motion beat when a boss goes down.
 - **Wide screens:** on desktops and landscape tablets, score, cash and the action buttons move into side panels beside the game.
